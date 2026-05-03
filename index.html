@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Análisis del Sector Bancario en Colombia · 2019–2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy:        #0A1628;
+    --blue-deep:   #0D2B55;
+    --blue-mid:    #1A4A8A;
+    --blue-brand:  #1E6FD9;
+    --blue-vivid:  #2E8EFF;
+    --blue-light:  #5AADFF;
+    --blue-glow:   #7DC4FF;
+    --accent:      #00D4FF;
+    --accent2:     #3EFFC5;
+    --white:       #F0F6FF;
+    --muted:       #8BA4C8;
+    --card-bg:     rgba(13,43,85,0.55);
+    --card-border: rgba(46,142,255,0.18);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    line-height: 1.72;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%,   rgba(30,111,217,0.22) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 50% at 90% 20%,  rgba(0,212,255,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 40% at 50% 100%, rgba(26,74,138,0.30) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  body > * { position: relative; z-index: 1; }
+
+  /* AUTHORS STRIP */
+  .authors-strip {
+    background: linear-gradient(90deg, rgba(30,111,217,0.20), rgba(0,212,255,0.08));
+    border-bottom: 1px solid rgba(0,212,255,0.22);
+    padding: 0.7rem 4rem;
+    display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
+  }
+  .authors-label {
+    font-size: 0.65rem; font-weight: 800;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); white-space: nowrap;
+  }
+  .authors-sep { width: 1px; height: 14px; background: rgba(0,212,255,0.3); }
+  .authors-names {
+    font-size: 0.78rem; font-weight: 500; color: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  /* HEADER */
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.3rem 4rem;
+    border-bottom: 1px solid rgba(46,142,255,0.12);
+    backdrop-filter: blur(12px);
+    background: rgba(10,22,40,0.75);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-weight: 800; font-size: 0.95rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .logo span { color: var(--white); }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em; margin-left: 2rem; transition: color 0.2s; }
+  nav a:hover { color: var(--blue-vivid); }
+  .badge { font-size: 0.68rem; font-weight: 700; background: linear-gradient(135deg, var(--blue-brand), var(--accent)); color: #fff; padding: 0.28rem 0.8rem; border-radius: 20px; letter-spacing: 0.08em; }
+
+  /* HERO */
+  .hero { padding: 6rem 4rem 4.5rem; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.3rem; display: flex; align-items: center; gap: 0.6rem; }
+  .hero-eyebrow::before { content: ''; display: block; width: 30px; height: 2px; background: var(--accent); }
+  .hero h1 { font-size: clamp(2.1rem, 3.4vw, 3.2rem); font-weight: 800; line-height: 1.1; color: #fff; letter-spacing: -0.02em; }
+  .hero h1 em { font-style: normal; background: linear-gradient(135deg, var(--blue-vivid), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-sub { margin-top: 1.3rem; font-size: 0.94rem; color: var(--muted); max-width: 420px; font-weight: 400; }
+  .hero-cta { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { font-weight: 700; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.82rem 1.7rem; border-radius: 4px; background: linear-gradient(135deg, var(--blue-brand), var(--accent)); color: #fff; border: none; text-decoration: none; display: inline-block; box-shadow: 0 0 30px rgba(30,111,217,0.45); transition: transform 0.2s, box-shadow 0.2s; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 45px rgba(30,111,217,0.6); }
+  .btn-outline { font-weight: 700; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.82rem 1.7rem; border-radius: 4px; background: transparent; color: var(--blue-light); border: 1.5px solid rgba(90,173,255,0.4); text-decoration: none; display: inline-block; transition: border-color 0.2s, color 0.2s; }
+  .btn-outline:hover { border-color: var(--blue-vivid); color: #fff; }
+
+  /* KPI GRID */
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .kpi-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.4rem 1.5rem; backdrop-filter: blur(16px); transition: transform 0.25s, border-color 0.25s; }
+  .kpi-card:hover { transform: translateY(-4px); border-color: rgba(46,142,255,0.4); }
+  .kpi-card:first-child { grid-column: span 2; }
+  .kpi-label { font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.45rem; font-weight: 400; }
+  .kpi-value { font-size: 2.1rem; font-weight: 800; line-height: 1; background: linear-gradient(135deg, #fff, var(--blue-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .kpi-card:first-child .kpi-value { font-size: 2.6rem; }
+  .kpi-note { font-size: 0.73rem; color: var(--muted); margin-top: 0.4rem; font-weight: 400; }
+  .kpi-trend { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.73rem; font-weight: 600; color: var(--accent2); margin-top: 0.45rem; }
+  .kpi-trend::before { content: '↑'; }
+
+  /* LAYOUT */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+  .section-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(46,142,255,0.22), transparent); }
+  section { padding: 5rem 0; }
+  .section-eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.9rem; }
+  .section-title { font-size: clamp(1.55rem, 2.5vw, 2.3rem); font-weight: 800; line-height: 1.15; color: #fff; margin-bottom: 1.1rem; }
+  .section-title em { font-style: normal; background: linear-gradient(135deg, var(--blue-vivid), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .section-lead { font-size: 0.95rem; color: var(--muted); max-width: 560px; line-height: 1.75; margin-bottom: 2.2rem; font-weight: 400; }
+  .highlight-quote { border-left: 3px solid var(--accent); padding: 1rem 1.5rem; background: rgba(0,212,255,0.06); border-radius: 0 10px 10px 0; margin: 1.6rem 0; font-size: 0.96rem; font-style: italic; color: var(--white); line-height: 1.65; font-weight: 400; }
+  .body-text { font-size: 0.92rem; color: var(--muted); line-height: 1.82; font-weight: 400; margin-bottom: 1.1rem; }
+  .strong-name { color: var(--white); font-weight: 700; }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .two-col.reverse { direction: rtl; }
+  .two-col.reverse > * { direction: ltr; }
+
+  /* INSIGHTS */
+  .insights-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.1rem; margin-top: 1.8rem; }
+  .insight-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.7rem 1.5rem; backdrop-filter: blur(16px); transition: transform 0.25s, border-color 0.25s; position: relative; overflow: hidden; }
+  .insight-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--blue-brand), var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .insight-card:hover::after { transform: scaleX(1); }
+  .insight-card:hover { transform: translateY(-5px); border-color: rgba(46,142,255,0.35); }
+  .insight-icon { width: 38px; height: 38px; border-radius: 9px; background: linear-gradient(135deg, rgba(30,111,217,0.3), rgba(0,212,255,0.15)); border: 1px solid rgba(0,212,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 0.9rem; }
+  .insight-title { font-size: 0.88rem; font-weight: 700; color: #fff; margin-bottom: 0.45rem; }
+  .insight-text { font-size: 0.82rem; color: var(--muted); line-height: 1.72; font-weight: 400; }
+
+  /* LEADERS */
+  .leader-item { display: grid; grid-template-columns: 2fr 1fr; align-items: center; padding: 0.85rem 1.1rem; border-radius: 10px; border: 1px solid transparent; transition: background 0.2s, border-color 0.2s; margin-bottom: 0.35rem; }
+  .leader-item:hover { background: rgba(30,111,217,0.1); border-color: var(--card-border); }
+  .leader-rank { font-size: 0.65rem; font-weight: 700; color: var(--muted); letter-spacing: 0.1em; }
+  .leader-name { font-size: 0.9rem; font-weight: 700; color: #fff; }
+  .leader-type { font-size: 0.7rem; color: var(--muted); background: rgba(30,111,217,0.2); padding: 0.16rem 0.5rem; border-radius: 20px; display: inline-block; text-align: center; }
+  .leader-type.public { background: rgba(0,212,255,0.15); color: var(--accent); }
+  .leader-bar-wrap { height: 3px; background: rgba(255,255,255,0.06); border-radius: 4px; margin-top: 0.22rem; }
+  .leader-bar { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--blue-brand), var(--blue-vivid)); }
+
+  /* MARKET */
+  .market-visual { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 2.3rem 2rem; backdrop-filter: blur(16px); display: flex; flex-direction: column; gap: 1.6rem; }
+  .market-visual-title { font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .donut-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.65rem; }
+  .donut-label { font-size: 0.85rem; color: var(--white); flex: 1; font-weight: 400; }
+  .donut-pct { font-size: 0.92rem; font-weight: 800; color: var(--accent); min-width: 46px; text-align: right; }
+  .donut-bar-wrap { height: 6px; background: rgba(255,255,255,0.06); border-radius: 6px; flex: 3; }
+  .donut-bar { height: 100%; border-radius: 6px; }
+  .bar-priv { background: linear-gradient(90deg, var(--blue-brand), var(--accent)); }
+  .bar-pub  { background: linear-gradient(90deg, var(--blue-mid), var(--blue-light)); }
+  .bar-mix  { background: linear-gradient(90deg, var(--blue-deep), var(--blue-mid)); }
+
+  /* OPP/RISK */
+  .opprisk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem; }
+  .opp-block, .risk-block { display: flex; flex-direction: column; gap: 0.9rem; }
+  .block-title { font-size: 0.96rem; font-weight: 800; display: flex; align-items: center; gap: 0.6rem; }
+  .block-title.opp { color: var(--accent2); }
+  .block-title.risk { color: #FF6B7A; }
+  .opp-item, .risk-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 1.2rem 1.4rem; backdrop-filter: blur(12px); font-size: 0.84rem; color: var(--muted); line-height: 1.72; font-weight: 400; }
+  .opp-item { border-left: 3px solid var(--accent2); }
+  .risk-item { border-left: 3px solid #FF6B7A; }
+  .item-heading { font-size: 0.83rem; font-weight: 700; color: var(--white); margin-bottom: 0.32rem; }
+
+  /* CONCLUSION */
+  .conclusion-block { background: linear-gradient(135deg, rgba(13,43,85,0.7), rgba(10,22,40,0.9)); border: 1px solid rgba(46,142,255,0.2); border-radius: 24px; padding: 3.8rem; backdrop-filter: blur(20px); text-align: center; position: relative; overflow: hidden; }
+  .conclusion-block::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(30,111,217,0.15), transparent); pointer-events: none; }
+  .conclusion-block > * { position: relative; }
+  .conclusion-block p { font-size: 0.93rem; color: var(--muted); max-width: 660px; margin: 0 auto 1.6rem; line-height: 1.82; font-weight: 400; }
+
+  /* ANIM */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fadeUp 0.65s ease both; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid rgba(46,142,255,0.1); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.73rem; color: var(--muted); }
+  footer strong { color: var(--blue-light); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .authors-strip { padding: 0.65rem 1.5rem; }
+    header { padding: 1.1rem 1.5rem; }
+    nav { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 3.5rem 1.5rem 2.5rem; gap: 2.5rem; }
+    .container { padding: 0 1.5rem; }
+    .two-col { grid-template-columns: 1fr; gap: 2.5rem; }
+    .insights-grid { grid-template-columns: 1fr; }
+    .opprisk-grid { grid-template-columns: 1fr; }
+    .conclusion-block { padding: 2.5rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.8rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- AUTHORS STRIP -->
+<div class="authors-strip">
+  <span class="authors-label">Realizado por</span>
+  <div class="authors-sep"></div>
+  <span class="authors-names">
+    Luisa Fernanda Pérez &nbsp;·&nbsp; Andrés Paipa &nbsp;·&nbsp; María Fernanda Marín &nbsp;·&nbsp; Juan Esteban Rosero
+  </span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Sector<span>Bancario</span></div>
+  <nav>
+    <a href="#intro">Contexto</a>
+    <a href="#hallazgos">Hallazgos</a>
+    <a href="#lideres">Bancos Líderes</a>
+    <a href="#mercado">Mercado</a>
+    <a href="#oportunidades">Oportunidades</a>
+  </nav>
+  <span class="badge">Colombia · 2019–2025</span>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="fade-up">
+    <p class="hero-eyebrow">Análisis Estratégico del Sector Financiero</p>
+    <h1>El sistema bancario colombiano <em>ante su mayor transformación</em></h1>
+    <p class="hero-sub">
+      Seis años de datos que revelan resiliencia, concentración y el inicio de una nueva era financiera en Colombia.
+    </p>
+    <div class="hero-cta">
+      <a href="#hallazgos" class="btn-primary">Explorar el análisis</a>
+      <a href="#oportunidades" class="btn-outline">Ver oportunidades</a>
+    </div>
+  </div>
+  <div class="kpi-grid fade-up">
+    <div class="kpi-card">
+      <p class="kpi-label">Activos totales del mercado</p>
+      <p class="kpi-value">+900 B COP</p>
+      <p class="kpi-note">Cifra acumulada del sistema 2019–2025</p>
+      <span class="kpi-trend">Crecimiento sostenido en todo el período</span>
+    </div>
+    <div class="kpi-card">
+      <p class="kpi-label">Cartera total del sector</p>
+      <p class="kpi-value">~620 B</p>
+      <p class="kpi-note">Suma acumulada en billones COP</p>
+    </div>
+    <div class="kpi-card">
+      <p class="kpi-label">Entidades analizadas</p>
+      <p class="kpi-value">+20</p>
+      <p class="kpi-note">Bancos públicos, privados y mixtos</p>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- INTRODUCCIÓN -->
+<section id="intro">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <p class="section-eyebrow">Contexto del sector</p>
+        <h2 class="section-title">Un sistema que resistió <em>y creció</em></h2>
+        <p class="body-text">
+          Entre 2019 y 2025, la banca colombiana navegó uno de los ciclos más exigentes de su historia reciente: pandemia global, inflación elevada y ajustes de tasas de referencia. Aun así, los datos son contundentes — el sistema no solo resistió, sino que expandió sus activos de forma consistente año tras año.
+        </p>
+        <p class="body-text">
+          El año 2020 marcó una prueba de fuego: los bancos respondieron con agilidad gracias a su solidez patrimonial. La recuperación fue rápida; el crédito comercial y de consumo se aceleró con la reactivación de 2021–2022. El ciclo de tasas altas en 2023 presionó la cartera, pero las entidades mejor gestionadas absorbieron el impacto sin deterioro estructural.
+        </p>
+        <div class="highlight-quote">
+          "El sector bancario colombiano consolidó su base de activos y amplió su cobertura territorial, demostrando resiliencia en cada fase del ciclo económico."
+        </div>
+      </div>
+      <div>
+        <p class="section-eyebrow">Estructura del sistema</p>
+        <h2 class="section-title">Privado, concentrado <em>y en expansión</em></h2>
+        <p class="body-text">
+          La arquitectura del mercado se mantiene dominada por la banca privada, con una concentración significativa en pocas entidades. Al mismo tiempo, la distribución geográfica de la cartera revela un proceso activo de bancarización que llega a ciudades intermedias — señal de un sistema más incluyente y con mayor alcance territorial.
+        </p>
+        <p class="body-text">
+          Para 2024–2025, el foco del sector se desplaza hacia la eficiencia operativa y la aceleración digital. Los bancos que lideren esa transición definirán la posición competitiva del próximo ciclo.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- HALLAZGOS -->
+<section id="hallazgos">
+  <div class="container">
+    <p class="section-eyebrow">Principales hallazgos</p>
+    <h2 class="section-title">Lo que revelan los datos: <em>cinco señales estratégicas</em></h2>
+    <p class="section-lead">Patrones clave que todo tomador de decisiones debe conocer sobre la banca colombiana.</p>
+    <div class="insights-grid">
+      <div class="insight-card">
+        <div class="insight-icon">📈</div>
+        <p class="insight-title">Activos en crecimiento constante</p>
+        <p class="insight-text">Los activos del sistema crecieron en todos los años del período, incluso bajo presión macroeconómica, reflejando la fortaleza estructural de la banca colombiana.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">🏦</div>
+        <p class="insight-title">Dominio privado de la cartera</p>
+        <p class="insight-text">La banca privada concentra cerca del 72% de la cartera total. Esta asimetría frente a entidades públicas y mixtas define la dinámica competitiva del sistema.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">🗺️</div>
+        <p class="insight-title">Expansión geográfica activa</p>
+        <p class="insight-text">La cartera tiene presencia en múltiples ciudades, con ciudades intermedias ganando peso en el portafolio total — evidencia de profundización financiera real.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">🔝</div>
+        <p class="insight-title">Alta concentración en tres actores</p>
+        <p class="insight-text">Un grupo reducido de entidades lidera el mercado de activos. Esta estructura genera barreras de entrada considerables y reduce la presión competitiva interna.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">🏛️</div>
+        <p class="insight-title">Banca pública: pequeña y estratégica</p>
+        <p class="insight-text">Con menor participación en activos, la banca pública cumple un rol diferenciado en financiamiento productivo y atención de segmentos históricamente excluidos.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">🔄</div>
+        <p class="insight-title">Brecha creciente entre líderes</p>
+        <p class="insight-text">Los bancos líderes ampliaron su ventaja relativa durante el período. Las entidades de menor tamaño moderaron su expansión ante condiciones más exigentes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- BANCOS LÍDERES -->
+<section id="lideres">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <p class="section-eyebrow">Análisis de bancos líderes</p>
+        <h2 class="section-title">Los titanes del mercado: <em>quiénes mandan y por qué</em></h2>
+        <p class="body-text">
+          El ranking por activos en billones COP revela una jerarquía estable. <span class="strong-name">Bancolombia</span> lidera con una posición que lo sitúa en categoría propia. Le siguen <span class="strong-name">Banco de Bogotá, Davivienda y BBVA Colombia</span>, conformando el núcleo del sistema financiero privado.
+        </p>
+        <p class="body-text">
+          Las instituciones con mayor diversificación de portafolio y presencia multicanal lograron mantener o ampliar su participación incluso en los años de mayor volatilidad. La brecha entre el primero y el resto no se cerró: se amplió.
+        </p>
+        <p class="body-text">
+          En la banca pública, <span class="strong-name">Banco Popular</span> mantiene un rol activo, enfocado en segmentos específicos que complementan la oferta privada.
+        </p>
+      </div>
+      <div>
+        <div class="leader-item">
+          <div><p class="leader-rank">N° 1</p><p class="leader-name">Bancolombia</p><div class="leader-bar-wrap"><div class="leader-bar" style="width:100%"></div></div></div>
+          <span class="leader-type">Privado</span>
+        </div>
+        <div class="leader-item">
+          <div><p class="leader-rank">N° 2</p><p class="leader-name">Banco de Bogotá</p><div class="leader-bar-wrap"><div class="leader-bar" style="width:68%"></div></div></div>
+          <span class="leader-type">Privado</span>
+        </div>
+        <div class="leader-item">
+          <div><p class="leader-rank">N° 3</p><p class="leader-name">Davivienda</p><div class="leader-bar-wrap"><div class="leader-bar" style="width:57%"></div></div></div>
+          <span class="leader-type">Privado</span>
+        </div>
+        <div class="leader-item">
+          <div><p class="leader-rank">N° 4</p><p class="leader-name">BBVA Colombia</p><div class="leader-bar-wrap"><div class="leader-bar" style="width:42%"></div></div></div>
+          <span class="leader-type">Privado</span>
+        </div>
+        <div class="leader-item">
+          <div><p class="leader-rank">N° 5</p><p class="leader-name">Banco Popular</p><div class="leader-bar-wrap"><div class="leader-bar" style="width:27%"></div></div></div>
+          <span class="leader-type public">Público</span>
+        </div>
+        <div class="leader-item">
+          <div><p class="leader-rank">N° 6</p><p class="leader-name">Otras entidades</p><div class="leader-bar-wrap"><div class="leader-bar" style="width:17%"></div></div></div>
+          <span class="leader-type public">Público / Mixto</span>
+        </div>
+        <p style="font-size:0.7rem; color:var(--muted); margin-top:0.8rem; padding-left:1rem; font-weight:400;">↑ Ranking representativo por activos totales en billones COP · 2019–2025</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- MERCADO -->
+<section id="mercado">
+  <div class="container">
+    <div class="two-col reverse">
+      <div class="market-visual">
+        <p class="market-visual-title">Composición del mercado por tipo de entidad</p>
+        <div>
+          <div class="donut-row">
+            <span class="donut-label">Banca Privada</span>
+            <div class="donut-bar-wrap"><div class="donut-bar bar-priv" style="width:72%"></div></div>
+            <span class="donut-pct">~72%</span>
+          </div>
+          <div class="donut-row">
+            <span class="donut-label">Banca Pública</span>
+            <div class="donut-bar-wrap"><div class="donut-bar bar-pub" style="width:20%"></div></div>
+            <span class="donut-pct">~20%</span>
+          </div>
+          <div class="donut-row">
+            <span class="donut-label">Banca Mixta</span>
+            <div class="donut-bar-wrap"><div class="donut-bar bar-mix" style="width:8%"></div></div>
+            <span class="donut-pct">~8%</span>
+          </div>
+        </div>
+        <div style="height:1px; background:rgba(46,142,255,0.15);"></div>
+        <div>
+          <p class="market-visual-title" style="margin-bottom:0.6rem;">Distribución geográfica de la cartera</p>
+          <p style="font-size:0.83rem; color:var(--muted); line-height:1.75; font-weight:400;">
+            La cartera no se concentra solo en las grandes ciudades. El análisis geográfico confirma presencia en ciudades intermedias, señal de un sistema en proceso de bancarización nacional activa.
+          </p>
+        </div>
+      </div>
+      <div>
+        <p class="section-eyebrow">Composición del mercado</p>
+        <h2 class="section-title">Dominio privado con <em>vocación nacional</em></h2>
+        <p class="body-text">
+          Los datos de participación confirman que la banca privada no solo es la mayor en tamaño, sino que genera el mayor volumen de crédito en todos los productos — hipotecario, comercial y de consumo — de forma consistente a lo largo de todo el período analizado.
+        </p>
+        <p class="body-text">
+          Sin embargo, la banca pública y mixta mantienen un espacio estratégico diferenciado, orientado a financiamiento de largo plazo, programas del Estado y segmentos con menor acceso al crédito formal.
+        </p>
+        <div class="highlight-quote">
+          "La distribución geográfica de la cartera es una señal de madurez: el sistema bancario colombiano apunta a ser verdaderamente nacional."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- OPORTUNIDADES Y RIESGOS -->
+<section id="oportunidades">
+  <div class="container">
+    <p class="section-eyebrow">Perspectivas estratégicas</p>
+    <h2 class="section-title">Oportunidades identificadas <em>y alertas del sector</em></h2>
+    <p class="section-lead">Los datos no solo describen el pasado: señalan dónde están las oportunidades y dónde deben concentrarse los focos de atención.</p>
+    <div class="opprisk-grid">
+      <div class="opp-block">
+        <p class="block-title opp">⬆ Oportunidades</p>
+        <div class="opp-item">
+          <p class="item-heading">Profundización financiera en regiones</p>
+          Las ciudades intermedias tienen demanda de crédito insatisfecha. El potencial en productos PYME, microcrédito y banca agropecuaria es significativo y aún poco explotado.
+        </div>
+        <div class="opp-item">
+          <p class="item-heading">Transformación digital como ventaja</p>
+          La aceleración digital reduce costos de adquisición y permite atacar segmentos antes no atendidos de forma rentable, con experiencias de usuario superiores a las actuales.
+        </div>
+        <div class="opp-item">
+          <p class="item-heading">Banca pública con espacio para escalar</p>
+          Las entidades públicas tienen margen para ampliar su impacto en financiamiento productivo con respaldo estatal que mitiga el riesgo sistémico.
+        </div>
+      </div>
+      <div id="riesgos" class="risk-block">
+        <p class="block-title risk">⚠ Riesgos y alertas</p>
+        <div class="risk-item">
+          <p class="item-heading">Concentración y riesgo sistémico</p>
+          La dominancia de tres o cuatro entidades crea vulnerabilidades: un shock sobre los líderes puede tener efectos de contagio sobre todo el sistema financiero.
+        </div>
+        <div class="risk-item">
+          <p class="item-heading">Calidad de cartera bajo presión</p>
+          El ciclo de tasas altas deterioró indicadores de cartera vencida. Si la normalización monetaria se demora, las provisiones limitarán la capacidad de crédito nuevo.
+        </div>
+        <div class="risk-item">
+          <p class="item-heading">Competencia de actores no bancarios</p>
+          Las fintech y plataformas de crédito alternativo presionan los márgenes. Los bancos que no modernicen su propuesta de valor perderán cuota de mercado progresivamente.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONCLUSIÓN -->
+<section>
+  <div class="container">
+    <div class="conclusion-block">
+      <p class="section-eyebrow" style="display:flex; justify-content:center;">Conclusión estratégica</p>
+      <h2 class="section-title" style="text-align:center;">Un sector maduro, con agenda pendiente <em>y ventana abierta</em></h2>
+      <p>
+        El análisis del sector bancario colombiano 2019–2025 confirma una realidad doble: sólido en su base de activos y cartera, pero concentrado y con desafíos pendientes en calidad crediticia y modernización tecnológica. Los bancos que lideren la expansión regional, la innovación financiera y la gestión proactiva del riesgo serán quienes definan el próximo ciclo del sector.
+      </p>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="#hallazgos" class="btn-primary">Volver a los hallazgos</a>
+        <a href="#intro" class="btn-outline">Leer desde el inicio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Análisis <strong>Sector Bancario Colombia</strong> · 2019–2025</span>
+  <span>Luisa F. Pérez · Andrés Paipa · M. Fernanda Marín · Juan E. Rosero</span>
+  <span>Mayo 2026</span>
+</footer>
+
+</body>
+</html>
